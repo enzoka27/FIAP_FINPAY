@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPay — Transforme sua gestão financeira</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(1.5rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    [data-reveal]{ animation: reveal 0.7s cubic-bezier(0,0,.2,1) both; }
+    [data-reveal="0"]{ animation-delay: 0ms; }
+    [data-reveal="1"]{ animation-delay: 200ms; }
+    [data-reveal="2"]{ animation-delay: 300ms; }
+    [data-reveal="3"]{ animation-delay: 400ms; }
+    [data-reveal="4"]{ animation-delay: 500ms; }
+    [data-reveal="5"]{ animation-delay: 600ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      [data-reveal] { animation: none; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[#070b14] font-sans text-[#e8edf4] antialiased selection:bg-[#2563eb]/30 overflow-x-hidden">
+
+  <!-- Fundo: base em gradiente diagonal + glows -->
+  <div class="pointer-events-none fixed inset-0 -z-10"
+       style="background:radial-gradient(50% 45% at 82% 6%,rgba(34,211,238,.13) 0%,transparent 70%),radial-gradient(48% 45% at 8% 78%,rgba(37,99,235,.12) 0%,transparent 70%),linear-gradient(160deg,#0b1224 0%,#080d18 52%,#05070f 100%);">
+  </div>
+
+  <!-- Fundo: textura de pontos suave, com fade no topo -->
+  <div class="pointer-events-none fixed inset-0 -z-10"
+       style="background-image:radial-gradient(rgba(125,134,148,.08) 1px,transparent 1.4px);background-size:28px 28px;mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 30%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 30%,transparent 72%);">
+  </div>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 border-b border-[#1a2333]/80 bg-[#070b14]/80 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-[#3b82f6] to-[#2563eb] shadow-[0_0_0_1px_rgba(37,99,235,.3),0_8px_24px_-4px_rgba(37,99,235,.5)] transition-shadow group-hover:shadow-[0_0_0_1px_rgba(37,99,235,.5),0_8px_32px_-4px_rgba(37,99,235,.7)]">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none">
+            <path d="M10 2L4 10h5.5L8 15l7-8H9.5L10 2Z" fill="white"/>
+          </svg>
+        </span>
+        <span class="text-lg font-bold tracking-tight">FinPay</span>
+      </a>
+
+      <div class="hidden items-center gap-9 text-sm font-medium text-[#7d8694] md:flex">
+        <a href="#recursos"   class="transition-colors duration-200 hover:text-[#e8edf4]">Recursos</a>
+        <a href="#seguranca"  class="transition-colors duration-200 hover:text-[#e8edf4]">Segurança</a>
+      </div>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <button class="rounded-lg border border-[#1e2a3a] px-5 py-2 text-sm font-medium text-[#e8edf4] transition-all duration-200 hover:border-[#7d8694] hover:bg-white/[.04]">
+          Entrar
+        </button>
+        <button class="rounded-lg bg-[#2563eb] px-5 py-2 text-sm font-semibold text-white shadow-[0_4px_20px_-4px_rgba(37,99,235,.6)] transition-all duration-200 hover:-translate-y-px hover:bg-[#1d4ed8] hover:shadow-[0_8px_28px_-4px_rgba(37,99,235,.7)]">
+          Começar Agora
+        </button>
+      </div>
+
+      <button id="menu-btn" class="ml-4 flex flex-col gap-1.5 md:hidden" aria-label="Abrir menu">
+        <span class="block h-0.5 w-6 bg-[#e8edf4] transition-all duration-300"></span>
+        <span class="block h-0.5 w-6 bg-[#e8edf4] transition-all duration-300"></span>
+        <span class="block h-0.5 w-4 bg-[#e8edf4] transition-all duration-300"></span>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-[#1a2333] bg-[#070b14] px-6 py-5 md:hidden">
+      <div class="flex flex-col gap-4 text-sm font-medium text-[#7d8694]">
+        <a href="#recursos"   class="hover:text-[#e8edf4]">Recursos</a>
+        <a href="#seguranca"  class="hover:text-[#e8edf4]">Segurança</a>
+      </div>
+      <div class="mt-5 flex flex-col gap-3 border-t border-[#1a2333] pt-5">
+        <button class="rounded-lg border border-[#1e2a3a] px-5 py-2.5 text-sm font-medium text-[#e8edf4] transition-all duration-200 hover:border-[#7d8694] hover:bg-white/[.04]">
+          Entrar
+        </button>
+        <button class="rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_20px_-4px_rgba(37,99,235,.6)] transition-all duration-200 hover:bg-[#1d4ed8]">
+          Começar Agora
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="mx-auto max-w-7xl px-6 pb-20 pt-24">
+    <div class="flex flex-col items-start justify-between gap-16 lg:flex-row lg:items-center">
+
+      <div class="max-w-xl flex-1" data-reveal="0">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#2563eb]/40 bg-[#2563eb]/10 px-4 py-1.5 text-[13px] font-medium text-[#3b82f6]">
+          <span class="text-[9px]">✦</span>
+          Solução financeira completa
+        </span>
+
+        <h1 class="mt-6 text-5xl font-extrabold leading-[1.06] tracking-tight lg:text-[62px]">
+          Transforme sua<br />
+          <span class="bg-gradient-to-r from-[#e8edf4] via-[#e8edf4] to-[#3b82f6] bg-clip-text text-transparent">
+            gestão financeira
+          </span>
+        </h1>
+
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-[#7d8694]">
+          A plataforma completa para quem quer crescer.
+          Pagamentos, transferências e gestão financeira em um só lugar.
+        </p>
+
+        <button class="group mt-10 inline-flex items-center gap-2.5 rounded-xl bg-[#2563eb] px-7 py-3.5 text-base font-semibold text-white shadow-[0_0_0_1px_rgba(37,99,235,.3),0_16px_48px_-8px_rgba(37,99,235,.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1d4ed8] hover:shadow-[0_0_0_1px_rgba(37,99,235,.5),0_20px_56px_-8px_rgba(37,99,235,.7)]">
+          Criar conta grátis
+          <svg class="transition-transform duration-200 group-hover:translate-x-1" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Card -->
+      <div class="w-full max-w-[360px]" data-reveal="1">
+        <div class="rounded-2xl border border-[#1e2a3a] bg-[#0d1220]/90 p-8 shadow-[0_24px_64px_-16px_rgba(0,0,0,.8)] backdrop-blur-sm">
+          <div class="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-2xl bg-[#2563eb]/10 ring-1 ring-[#2563eb]/20">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" class="text-[#3b82f6]">
+              <path d="M12 2l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V5l7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M8.5 12l2.4 2.4L16 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="text-center text-lg font-bold text-[#e8edf4]">Cada transferência, protegida</p>
+          <p class="mx-auto mt-3 max-w-[260px] text-center text-sm leading-relaxed text-[#7d8694]">
+            Credenciais com hash forte e transações atômicas: sua operação acontece por inteiro — ou não acontece.
+          </p>
+          <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+            <span class="rounded-lg border border-[#1e2a3a] bg-[#0d1220] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.1em] text-[#7d8694]">Argon2id</span>
+            <span class="rounded-lg border border-[#1e2a3a] bg-[#0d1220] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.1em] text-[#7d8694]">ACID</span>
+            <span class="rounded-lg border border-[#1e2a3a] bg-[#0d1220] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.1em] text-[#7d8694]">LGPD</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Métricas -->
+  <section class="mx-auto max-w-7xl px-6 pb-16">
+    <div class="grid grid-cols-3 border-t border-[#1a2333]/80 pt-10 text-center sm:flex sm:flex-wrap sm:items-center sm:gap-y-6 sm:text-left" data-reveal="2">
+      <div class="px-2 sm:px-0 sm:pr-10">
+        <p class="text-xl font-extrabold tracking-tight sm:text-3xl">+10k</p>
+        <p class="mt-1.5 text-[10px] font-semibold uppercase tracking-[.1em] text-[#7d8694] sm:mt-1 sm:text-[11px]">Clientes ativos</p>
+      </div>
+      <div class="hidden h-12 w-px bg-[#1e2a3a] sm:block"></div>
+      <div class="border-l border-[#1e2a3a] px-2 sm:border-l-0 sm:px-10">
+        <p class="text-xl font-extrabold tracking-tight sm:text-3xl">R$&nbsp;2B+</p>
+        <p class="mt-1.5 text-[10px] font-semibold uppercase tracking-[.1em] text-[#7d8694] sm:mt-1 sm:text-[11px]">Processados</p>
+      </div>
+      <div class="hidden h-12 w-px bg-[#1e2a3a] sm:block"></div>
+      <div class="border-l border-[#1e2a3a] px-2 sm:border-l-0 sm:pl-10">
+        <p class="text-xl font-extrabold tracking-tight sm:text-3xl">99,99%</p>
+        <p class="mt-1.5 text-[10px] font-semibold uppercase tracking-[.1em] text-[#7d8694] sm:mt-1 sm:text-[11px]">Uptime garantido</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recursos -->
+  <section id="recursos" class="mx-auto max-w-7xl px-6 pb-28">
+    <div class="mb-14">
+      <p class="mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-[#2563eb]">Recursos</p>
+      <h2 class="text-3xl font-extrabold tracking-tight lg:text-4xl">Tudo que você precisa,<br />pronto para usar</h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+
+      <article data-reveal="3">
+        <div class="h-full rounded-2xl border border-[#1e2a3a] bg-[#0d1220]/70 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#22d3ee]/50 hover:shadow-[0_16px_48px_-16px_rgba(34,211,238,.15)]">
+          <div class="mb-5 flex items-center gap-2">
+            <span class="text-2xl leading-none text-[#22d3ee]">◆</span>
+            <span class="text-[11px] font-bold uppercase tracking-[.2em] text-[#22d3ee]">PIX</span>
+          </div>
+          <h3 class="mb-3 text-[13px] font-bold uppercase tracking-[.06em] text-[#e8edf4]">PIX Automatizado</h3>
+          <p class="text-sm leading-relaxed text-[#7d8694]">Receba e concilie pagamentos em tempo real, sem esforço manual.</p>
+        </div>
+      </article>
+
+      <article data-reveal="4">
+        <div class="h-full rounded-2xl border border-[#1e2a3a] bg-[#0d1220]/70 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#2563eb]/50 hover:shadow-[0_16px_48px_-16px_rgba(37,99,235,.2)]">
+          <div class="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#2563eb]/10 ring-1 ring-[#2563eb]/20">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="text-[#3b82f6]">
+              <path d="M3 15V9M7 15V5M11 15V8M15 15V3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="mb-3 text-[13px] font-bold uppercase tracking-[.06em] text-[#e8edf4]">Relatórios em Tempo Real</h3>
+          <p class="text-sm leading-relaxed text-[#7d8694]">Visualize tendências e dados estratégicos para decisões mais inteligentes.</p>
+        </div>
+      </article>
+
+      <article data-reveal="5">
+        <div class="h-full rounded-2xl border border-[#1e2a3a] bg-[#0d1220]/70 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3fb950]/50 hover:shadow-[0_16px_48px_-16px_rgba(63,185,80,.15)]">
+          <div class="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#3fb950]/10 ring-1 ring-[#3fb950]/20">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="text-[#3fb950]">
+              <path d="M2 14l4-5 4 3 5-8 3 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="mb-3 text-[13px] font-bold uppercase tracking-[.06em] text-[#e8edf4]">Fluxo de Caixa Completo</h3>
+          <p class="text-sm leading-relaxed text-[#7d8694]">Visualize entradas e saídas com relatórios precisos e fáceis de entender.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Segurança -->
+  <section id="seguranca" class="mx-auto max-w-7xl px-6 pb-28">
+    <div class="rounded-2xl border border-[#1a2333] bg-[#0a0f1a]/60 p-10 lg:p-16">
+      <div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-20">
+
+        <div class="flex-1">
+          <p class="mb-4 text-[11px] font-bold uppercase tracking-[.2em] text-[#22d3ee]">Segurança</p>
+          <h2 class="mb-5 text-3xl font-extrabold tracking-tight lg:text-4xl">
+            Seus dados protegidos<br />por decisões de engenharia
+          </h2>
+          <p class="mb-8 max-w-sm leading-relaxed text-[#7d8694]">
+            Sem selos de marketing nem promessas vagas. Aqui está, de forma direta, como o FinPay trata suas credenciais e suas transações.
+          </p>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="rounded-lg border border-[#1e2a3a] bg-[#0d1220] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.1em] text-[#7d8694]">Argon2id</span>
+            <span class="rounded-lg border border-[#1e2a3a] bg-[#0d1220] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.1em] text-[#7d8694]">bcrypt</span>
+            <span class="rounded-lg border border-[#1e2a3a] bg-[#0d1220] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.1em] text-[#7d8694]">Transações ACID</span>
+            <span class="rounded-lg border border-[#1e2a3a] bg-[#0d1220] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.1em] text-[#7d8694]">LGPD</span>
+          </div>
+        </div>
+
+        <div class="flex-1">
+          <ul class="space-y-6">
+            <li class="flex items-start gap-4">
+              <div class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#22d3ee]/10">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" class="text-[#22d3ee]">
+                  <path d="M1.5 6.5l3 3 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-[#e8edf4]">Senhas com hash Argon2id</p>
+                <p class="mt-0.5 text-[13px] text-[#7d8694]">Sua senha nunca é armazenada em texto puro. Usamos Argon2id, com fallback para bcrypt.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#22d3ee]/10">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" class="text-[#22d3ee]">
+                  <path d="M1.5 6.5l3 3 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-[#e8edf4]">Tokens de sessão como hash</p>
+                <p class="mt-0.5 text-[13px] text-[#7d8694]">Tokens de sessão são guardados apenas como hash, nunca em texto claro.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#22d3ee]/10">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" class="text-[#22d3ee]">
+                  <path d="M1.5 6.5l3 3 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-[#e8edf4]">Transferências atômicas (ACID)</p>
+                <p class="mt-0.5 text-[13px] text-[#7d8694]">Cada transferência roda em uma transação ACID atômica, com rollback automático se algo falhar.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#22d3ee]/10">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" class="text-[#22d3ee]">
+                  <path d="M1.5 6.5l3 3 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-[#e8edf4]">Conformidade com a LGPD</p>
+                <p class="mt-0.5 text-[13px] text-[#7d8694]">Dados pessoais são anonimizados em vez de deletados, preservando o histórico sem expor sua identidade.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Card final -->
+  <section class="mx-auto max-w-7xl px-6 pb-28">
+    <div class="rounded-2xl border border-[#1e2a3a] bg-gradient-to-br from-[#0d1829] to-[#070b14] p-12 text-center lg:p-20">
+      <h2 class="mb-5 text-3xl font-extrabold tracking-tight lg:text-4xl">
+        Pronto para transformar<br />sua gestão financeira?
+      </h2>
+      <p class="mx-auto mb-10 max-w-md text-[#7d8694]">
+        Mais de 10.000 clientes já simplificaram suas finanças com o FinPay. Crie sua conta hoje.
+      </p>
+      <div class="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+        <button class="group inline-flex items-center gap-2.5 rounded-xl bg-[#2563eb] px-7 py-3.5 text-base font-semibold text-white shadow-[0_0_0_1px_rgba(37,99,235,.3),0_16px_48px_-8px_rgba(37,99,235,.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1d4ed8]">
+          Criar conta grátis
+          <svg class="transition-transform duration-200 group-hover:translate-x-1" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="inline-flex items-center gap-2 rounded-xl border border-[#1e2a3a] px-7 py-3.5 text-base font-semibold text-[#e8edf4] transition-all duration-200 hover:border-[#7d8694] hover:bg-white/[.04]">
+          Ver demonstração
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#1a2333]/80">
+    <div class="mx-auto max-w-7xl px-6 py-14">
+      <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+
+        <div class="col-span-2 md:col-span-1">
+          <a href="#" class="mb-4 flex items-center gap-2.5">
+            <span class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#3b82f6] to-[#2563eb] shadow-[0_4px_12px_-2px_rgba(37,99,235,.4)]">
+              <svg width="15" height="15" viewBox="0 0 17 17" fill="none">
+                <path d="M10 2L4 10h5.5L8 15l7-8H9.5L10 2Z" fill="white"/>
+              </svg>
+            </span>
+            <span class="text-base font-bold tracking-tight">FinPay</span>
+          </a>
+          <p class="text-[13px] leading-relaxed text-[#7d8694]">Gestão financeira completa para quem quer crescer.</p>
+        </div>
+
+        <div>
+          <p class="mb-4 text-[11px] font-bold uppercase tracking-[.15em] text-[#e8edf4]">Produto</p>
+          <ul class="space-y-3 text-sm text-[#7d8694]">
+            <li><a href="#recursos"   class="transition-colors hover:text-[#e8edf4]">Recursos</a></li>
+            <li><a href="#seguranca"  class="transition-colors hover:text-[#e8edf4]">Segurança</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="mb-4 text-[11px] font-bold uppercase tracking-[.15em] text-[#e8edf4]">Empresa</p>
+          <ul class="space-y-3 text-sm text-[#7d8694]">
+            <li><a href="#" class="transition-colors hover:text-[#e8edf4]">Sobre nós</a></li>
+            <li><a href="#" class="transition-colors hover:text-[#e8edf4]">Contato</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="mb-4 text-[11px] font-bold uppercase tracking-[.15em] text-[#e8edf4]">Legal</p>
+          <ul class="space-y-3 text-sm text-[#7d8694]">
+            <li><a href="#" class="transition-colors hover:text-[#e8edf4]">Privacidade</a></li>
+            <li><a href="#" class="transition-colors hover:text-[#e8edf4]">Termos de uso</a></li>
+            <li><a href="#" class="transition-colors hover:text-[#e8edf4]">LGPD</a></li>
+            <li><a href="#" class="transition-colors hover:text-[#e8edf4]">Cookies</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
